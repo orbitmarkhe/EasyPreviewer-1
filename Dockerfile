@@ -1,12 +1,6 @@
 FROM mcr.microsoft.com/devcontainers/java:1-21-bookworm@sha256:0af991049cded4b8d5a90d2614289ceec390779ad6a3e4b70957e2b4f3bb1230
 
 RUN rm -f /etc/apt/sources.list.d/yarn.list /etc/apt/sources.list.d/yarn.sources \
-    && rm -f /etc/apt/sources.list.d/debian.sources \
-    && printf '%s\n' \
-        'deb https://mirrors.tuna.tsinghua.edu.cn/debian/ bookworm main' \
-        'deb https://mirrors.tuna.tsinghua.edu.cn/debian/ bookworm-updates main' \
-        'deb https://mirrors.tuna.tsinghua.edu.cn/debian-security bookworm-security main' \
-        > /etc/apt/sources.list \
     && apt-get -o Acquire::Retries=10 update \
     && DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=10 install -y --fix-missing --no-install-recommends \
         libreoffice-writer \

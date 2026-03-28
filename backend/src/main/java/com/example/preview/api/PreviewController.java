@@ -123,13 +123,19 @@ public class PreviewController {
     }
 
     private PreviewSessionResponse toResponse(PreviewSession session) {
-        String contentUrl = "/api/previews/" + session.getId() + "/content";
+        String contentUrl = contextPath() + "/api/previews/" + session.getId() + "/content";
         if (session.getCapability().previewMode() == com.example.preview.model.PreviewMode.SPREADSHEET
                 && previewSessionService.useBrowserSpreadsheetViewer(session.getExtension())) {
             String fileUrl = UriUtils.encodePath(contentUrl, StandardCharsets.UTF_8);
             String locale = UriUtils.encodeQueryParam(session.getLocale(), StandardCharsets.UTF_8);
             String sessionId = UriUtils.encodeQueryParam(session.getId(), StandardCharsets.UTF_8);
-            contentUrl = "/spreadsheet-viewer.html?file=" + fileUrl + "&lang=" + locale + "&session=" + sessionId;
+            contentUrl = contextPath()
+                    + "/spreadsheet-viewer.html?file="
+                    + fileUrl
+                    + "&lang="
+                    + locale
+                    + "&session="
+                    + sessionId;
         }
         return new PreviewSessionResponse(
                 session.getId(),
@@ -146,13 +152,22 @@ public class PreviewController {
     }
 
     private String rewriteHtmlAssetUrls(String id, String html) {
+        String assetPrefix = contextPath() + "/api/previews/" + id + "/assets/";
         return HTML_ASSET_PATTERN.matcher(html).replaceAll(matchResult ->
                 matchResult.group("attr")
                         + "="
                         + matchResult.group("quote")
-                        + "/api/previews/" + id + "/assets/" + matchResult.group("path")
+                        + assetPrefix + matchResult.group("path")
                         + matchResult.group("suffix")
                         + matchResult.group("quoteEnd")
         );
+    }
+
+    private String contextPath() {
+        String contextPath = org.springframework.web.servlet.support.ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .build()
+                .getPath();
+        return contextPath == null ? "" : contextPath;
     }
 }

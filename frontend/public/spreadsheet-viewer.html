@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>EasyPreviewer Spreadsheet</title>
-    <link rel="stylesheet" href="/xlsx/plugins/css/pluginsCss.css" />
-    <link rel="stylesheet" href="/xlsx/plugins/plugins.css" />
-    <link rel="stylesheet" href="/xlsx/css/luckysheet.css" />
-    <link rel="stylesheet" href="/xlsx/assets/iconfont/iconfont.css" />
+    <link rel="stylesheet" href="xlsx/plugins/css/pluginsCss.css" />
+    <link rel="stylesheet" href="xlsx/plugins/plugins.css" />
+    <link rel="stylesheet" href="xlsx/css/luckysheet.css" />
+    <link rel="stylesheet" href="xlsx/assets/iconfont/iconfont.css" />
     <style>
       html,
       body {
@@ -151,9 +151,9 @@
         box-shadow: inset 0 2px 0 #1f6feb;
       }
     </style>
-    <script src="/xlsx/plugins/js/plugin.js"></script>
-    <script src="/xlsx/luckysheet.umd.js"></script>
-    <script src="/xlsx/luckyexcel.umd.js"></script>
+    <script src="xlsx/plugins/js/plugin.js"></script>
+    <script src="xlsx/luckysheet.umd.js"></script>
+    <script src="xlsx/luckyexcel.umd.js"></script>
   </head>
   <body>
     <div id="loading">Loading spreadsheet preview...</div>
@@ -174,7 +174,7 @@
           return null
         }
 
-        const response = await fetch(`/api/previews/${sessionId}/spreadsheet-display`)
+        const response = await fetch(`api/previews/${sessionId}/spreadsheet-display`)
         if (!response.ok) {
           return null
         }
